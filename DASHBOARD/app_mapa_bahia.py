@@ -1,5 +1,5 @@
 import streamlit as st
-import pandas as pd
+import pandas as p
 import geopandas as gpd
 import folium
 from streamlit_folium import st_folium
@@ -608,13 +608,13 @@ with st.sidebar:
 # CABEÇALHO
 # -------------------------------------------------
 st.markdown("""
-<div style='margin-bottom:4px;'>
-    <span class='dashboard-title'>
+<div style='margin:0 0 8px 0;'>
+  <h1 style='display:block !important; margin:0 0 5px 0; padding:0; font-family:Sora,sans-serif; font-size:30px; line-height:1.2; font-weight:700; color:#12304A !important; visibility:visible; opacity:1;'>
     MAPIG - BA
-  </span><br>
-    <span class='dashboard-subtitle'>
-    MAPIG - BA (Mapa de Potenciais Indicações Geográficas da Bahia) - &nbsp;·&nbsp; INOVAPRO / UFRB 2026
-  </span>
+  </h1>
+  <div style='display:block; color:#4b5563; font-size:13px; line-height:1.5;'>
+    Mapa de Potenciais Indicações Geográficas da Bahia &nbsp;·&nbsp; INOVAPRO / UFRB 2026
+  </div>
 </div>
 """, unsafe_allow_html=True)
 st.divider()
