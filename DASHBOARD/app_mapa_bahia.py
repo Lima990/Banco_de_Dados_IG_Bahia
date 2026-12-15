@@ -613,7 +613,7 @@ st.markdown("""
     MAPIG - BA
   </span><br>
     <span class='dashboard-subtitle'>
-    MAPIG - BA (Mapa de Potenciais Indicações Geográficas da Bahia) - &nbsp;·&nbsp; PROFNIT / UFRB 2026
+    MAPIG - BA (Mapa de Potenciais Indicações Geográficas da Bahia) - &nbsp;·&nbsp; INOVAPRO / UFRB 2026
   </span>
 </div>
 """, unsafe_allow_html=True)
@@ -1080,8 +1080,8 @@ with aba5:
         st.markdown("""<div class="about-box">
         <b style='color:#F2B705;font-size:15px'>Mapeamento de Potenciais Indicações Geográficas
         por Território de Identidade no Estado da Bahia</b><br><br>
-        Trabalho de Conclusão de Curso do <b>PROFNIT – Programa de Pós-Graduação em
-        Propriedade Intelectual e Transferência de Tecnologia para Inovação</b>,
+        Trabalho de Conclusão de Curso do <b>INOVAPRO – Programa de Pós-Graduação em
+        Gestão da Inovação, Propriedade Intelectual e Transferência de Tecnologia</b>,
         pelo ponto focal da <b>UFRB – Universidade Federal do Recôncavo da Bahia</b>.<br><br>
         <b>Objetivo:</b> Identificar, catalogar e analisar produtos e serviços com
         características territoriais distintivas, passíveis de proteção como IGs nos 27
@@ -1098,7 +1098,7 @@ with aba5:
         <b style='color:#F2B705'>Informações Acadêmicas</b><br><br>
         👤 <b>Discente:</b> Vinícius de Jesus Almeida Lima<br>
         🎓 <b>Orientador:</b> Dr. Luís Oscar Silva Martins<br>
-        🏛️ <b>Instituição:</b> UFRB / PROFNIT<br>
+        🏛️ <b>Instituição:</b> UFRB / INOVAPRO<br>
         📅 <b>Período:</b> 2025–2026<br>
         🔗 <b>Projeto Vinculado:</b> Indicações Geográficas no Estado da Bahia: mapeamento, potencialidades e planejamento estratégico
         ao Desenvolvimento Sustentável (FAPESB/CNPq)<br><br>
@@ -1119,7 +1119,7 @@ with aba5:
         <b style='color:#F2B705'>📋 Como citar este produto tecnológico</b><br><br>
         LIMA, Vinícius de Jesus Almeida.
         <i><b>Prospecção de indicações geográficas na Bahia:<b> mapeamento por Territórios de Identidade.</i>
-        Dashboard — produto tecnológico do Trabalho de Conclusão de Curso. PROFNIT/UFRB. Feira de Santana, 2026.
+        Dashboard — produto tecnológico do Trabalho de Conclusão de Curso. INOVAPRO/UFRB. Feira de Santana, 2026.
     </div>""", unsafe_allow_html=True)
 
 # -------------------------------------------------
@@ -1128,6 +1128,6 @@ with aba5:
 st.divider()
 st.markdown(
     "<div style='text-align:center;color:#6E7681;font-size:11px;'>"
-    "Projeto acadêmico <b>PROFNIT</b> – Diagnóstico Territorial de IGs | Bahia &nbsp;·&nbsp; "
+    "Projeto acadêmico <b>INOVAPRO</b> – Diagnóstico Territorial de IGs | Bahia &nbsp;·&nbsp; "
     "Desenvolvido por: <b>Vinícius de Jesus Almeida Lima</b> · 2026"
     "</div>", unsafe_allow_html=True)
