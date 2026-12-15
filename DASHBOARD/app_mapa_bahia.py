@@ -1,5 +1,5 @@
 import streamlit as st
-import pandas as p
+import pandas as pd
 import geopandas as gpd
 import folium
 from streamlit_folium import st_folium
