@@ -669,7 +669,7 @@ for col, titulo, valor, sub in kpis_row1:
 
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
-k5, k6, k7, k8 = st.columns(4)
+k5, k6, k7, k8 = st.columns([1, 1, 1, 1.4])
 pct_ip_pot = round(n_ip_pot / n_potenciais * 100) if n_potenciais > 0 else 0
 pct_do_pot = round(n_do_pot / n_potenciais * 100) if n_potenciais > 0 else 0
 for col, titulo, valor, sub in [
@@ -687,14 +687,13 @@ for col, titulo, valor, sub in [
 with k8:
     linhas_top3 = ""
     for i, (nome, qtd) in enumerate(top3_estudos, start=1):
-        nome_curto = nome if len(nome) <= 20 else nome[:18] + "…"
         linhas_top3 += (f"<div style='display:flex;justify-content:space-between;gap:10px;"
-                         f"align-items:center;font-size:10px;margin-top:2px;line-height:1.2;' title='{nome}'>"
-                 f"<span style='color:#ccc;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'>{i}º · {nome_curto}</span>"
+                         f"align-items:flex-start;font-size:10px;margin-top:3px;line-height:1.25;' title='{nome}'>"
+                 f"<span style='color:#ccc;flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;'>{i}º · {nome}</span>"
                          f"<span style='color:#F2B705;font-weight:600;flex-shrink:0;white-space:nowrap;'>· {int(qtd)} estudos</span></div>")
     if not linhas_top3:
         linhas_top3 = "<div style='font-size:10px;color:#6E7681;margin-top:2px;'>Sem dados</div>"
-    st.markdown(f"""<div class="kpi-card" style="text-align:left;">
+    st.markdown(f"""<div class="kpi-card" style="text-align:left;height:auto !important;min-height:96px;max-height:none !important;overflow:visible !important;">
         <div class="kpi-title" style="text-align:center;margin-bottom:0;font-size:9.5px;">Top 3 IGs com Mais Estudos</div>
         {linhas_top3}
     </div>""", unsafe_allow_html=True)
