@@ -1132,4 +1132,4 @@ rodape_vazio1, rodape_inovapro, rodape_ufrb, rodape_vazio2 = st.columns(4)
 with rodape_inovapro:
     st.image(str(logo_inovapro), width=180)
 with rodape_ufrb:
-    st.image(str(logo_ufrb), width=180)
+    st.image(str(logo_ufrb), width=220)
