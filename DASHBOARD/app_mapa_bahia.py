@@ -897,18 +897,21 @@ with aba2:
 
             st.divider()
 
-        st.markdown("**Cobertura dos 27 Territórios**")
+        st.markdown("**Distribuição dos ativos por território de referência**")
+        st.caption("Cada ativo é contado uma vez, pelo primeiro Território de Identidade informado na base.")
+        contagem_ativos_ti = {
+            t: sum(
+                normalizar_territorio(row['territorio_identidade']) == t
+                for _, row in df_filtrado.iterrows()
+            )
+            for t in TERRITORIOS_27
+        }
         cob = pd.DataFrame({
             'Território': TERRITORIOS_27,
             'Label': [formatar_ti(t) for t in TERRITORIOS_27],
-            'Status': ['✅ Mapeado' if t in territorios_cobertos else '⚠️ Sem ativo'
+            'Status': ['✅ Mapeado' if contagem_ativos_ti[t] > 0 else '⚠️ Sem ativo'
                        for t in TERRITORIOS_27],
-            'Ativos': [
-                sum(1 for _, row in df_filtrado.iterrows()
-                    if t in normalizar_territorios(row['territorio_identidade']))
-                if not df_filtrado.empty else 0
-                for t in TERRITORIOS_27
-            ]
+            'Ativos': [contagem_ativos_ti[t] for t in TERRITORIOS_27]
         })
         cob_ordenado = cob.sort_values('Ativos', ascending=False)
         fig_cob = px.bar(cob_ordenado,
