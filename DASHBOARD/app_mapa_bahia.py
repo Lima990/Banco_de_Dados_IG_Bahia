@@ -1128,8 +1128,8 @@ st.markdown(
 logo_ufrb = Path(__file__).resolve().parent / "02_-_Alternativa-1024x368.png"
 logo_inovapro = Path(__file__).resolve().parent / "upsampled_img_6656040158269233531.png"
 
-rodape_vazio1, rodape_ufrb, rodape_inovapro, rodape_vazio2 = st.columns(4)
-with rodape_ufrb:
-    st.image(str(logo_ufrb), width=220)
+rodape_vazio1, rodape_inovapro, rodape_ufrb, rodape_vazio2 = st.columns(4)
 with rodape_inovapro:
     st.image(str(logo_inovapro), width=180)
+with rodape_ufrb:
+    st.image(str(logo_ufrb), width=180)
