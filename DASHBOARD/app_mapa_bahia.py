@@ -694,7 +694,7 @@ with k8:
     if not linhas_top3:
         linhas_top3 = "<div style='font-size:10px;color:#6E7681;margin-top:2px;'>Sem dados</div>"
     st.markdown(f"""<div class="kpi-card" style="text-align:left;height:96px !important;max-height:96px !important;overflow:hidden !important;">
-        <div class="kpi-title" style="text-align:center;margin-bottom:0;font-size:9.5px;">Top 3 IGs com Mais Estudos</div>
+        <div class="kpi-title" style="text-align:center;">Top 3 IGs com Mais Estudos</div>
         {linhas_top3}
     </div>""", unsafe_allow_html=True)
 
