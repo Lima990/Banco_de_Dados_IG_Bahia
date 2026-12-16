@@ -2,14 +2,15 @@ import streamlit as st
 import pandas as pd
 import geopandas as gpd
 import folium
+from folium.plugins import MarkerCluster
 from streamlit_folium import st_folium
 import plotly.express as px
 import plotly.graph_objects as go
 import os
 import hashlib
 import unicodedata
-from sqlalchemy import create_engine
 from pathlib import Path
+from sqlalchemy import create_engine
 
 st.set_page_config(
     page_title="IGs Bahia – Diagnóstico Territorial",
@@ -759,6 +760,16 @@ with aba1:
     COR = {'Agroalimentar':'green','Artesanato':'purple','Bebidas':'blue',
            'Agrícola':'orange','Serviços':'pink','Outros':'gray', 'IG Registrada': 'darkgreen'}
 
+    cluster_marcadores = MarkerCluster(
+        name="Ativos",
+        options={
+            "spiderfyOnMaxZoom": True,
+            "showCoverageOnHover": False,
+            "zoomToBoundsOnClick": True,
+            "maxClusterRadius": 35,
+        },
+    ).add_to(mapa)
+
     if not df_filtrado.empty:
         for _, row in df_filtrado[df_filtrado['latitude'].notna() &
                                   df_filtrado['longitude'].notna()].iterrows():
@@ -776,7 +787,7 @@ with aba1:
                                   popup=folium.Popup(popup_ig, max_width=260),
                                   tooltip=tooltip_ig,
                                   icon=folium.Icon(color='darkgreen', icon='star', prefix='glyphicon')
-                    ).add_to(mapa)
+                    ).add_to(cluster_marcadores)
                 # Lógica para Potenciais IGs (da planilha)
                 else:
                     n = int(row.get('n_estudos', 1))
@@ -791,7 +802,7 @@ with aba1:
                                   popup=folium.Popup(popup, max_width=340),
                                   tooltip=f"📌 {row['nome_produto']} · {row['macro_tipo']} · {n} {'estudos' if n > 1 else 'estudo'}",
                                   icon=folium.Icon(color=cor, icon='leaf', prefix='glyphicon')
-                    ).add_to(mapa)
+                    ).add_to(cluster_marcadores)
             except: continue
 
     st_folium(mapa, use_container_width=True, height=560)
@@ -1127,7 +1138,6 @@ st.markdown(
 
 logo_ufrb = Path(__file__).resolve().parent / "02_-_Alternativa-1024x368.png"
 logo_inovapro = Path(__file__).resolve().parent / "upsampled_img_6656040158269233531.png"
-
 rodape_vazio1, rodape_inovapro, rodape_ufrb, rodape_vazio2 = st.columns(4)
 with rodape_inovapro:
     st.image(str(logo_inovapro), width=180)
