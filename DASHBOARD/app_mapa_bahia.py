@@ -766,7 +766,7 @@ with aba1:
             "spiderfyOnMaxZoom": True,
             "showCoverageOnHover": False,
             "zoomToBoundsOnClick": True,
-            "maxClusterRadius": 35,
+            "maxClusterRadius": 8,
         },
     ).add_to(mapa)
 
