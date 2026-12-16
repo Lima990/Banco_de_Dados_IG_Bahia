@@ -678,7 +678,7 @@ for col, titulo, valor, sub in [
     (k7, "IGs Concedidas", n_concedidas, "registradas no INPI"),
 ]:
     with col:
-        st.markdown(f"""<div class="kpi-card" style="height:110px !important;max-height:110px !important;">
+        st.markdown(f"""<div class="kpi-card">
             <div class="kpi-title">{titulo}</div>
             <div class="kpi-value">{valor}</div>
             <div class="kpi-sub">{sub}</div>
@@ -687,13 +687,13 @@ for col, titulo, valor, sub in [
 with k8:
     linhas_top3 = ""
     for i, (nome, qtd) in enumerate(top3_estudos, start=1):
-        linhas_top3 += (f"<div style='display:flex;justify-content:space-between;gap:10px;"
-                         f"align-items:flex-start;font-size:10px;margin-top:3px;line-height:1.25;' title='{nome}'>"
+        linhas_top3 += (f"<div style='display:flex;justify-content:space-between;gap:4px;"
+                         f"align-items:flex-start;font-size:9px;margin-top:1px;line-height:1.1;' title='{nome}'>"
                  f"<span style='color:#ccc;flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;'>{i}º · {nome}</span>"
                          f"<span style='color:#F2B705;font-weight:600;flex-shrink:0;white-space:nowrap;'>· {int(qtd)} estudos</span></div>")
     if not linhas_top3:
         linhas_top3 = "<div style='font-size:10px;color:#6E7681;margin-top:2px;'>Sem dados</div>"
-    st.markdown(f"""<div class="kpi-card" style="text-align:left;height:auto !important;min-height:110px;max-height:none !important;overflow:visible !important;">
+    st.markdown(f"""<div class="kpi-card" style="text-align:left;height:96px !important;max-height:96px !important;overflow:hidden !important;">
         <div class="kpi-title" style="text-align:center;margin-bottom:0;font-size:9.5px;">Top 3 IGs com Mais Estudos</div>
         {linhas_top3}
     </div>""", unsafe_allow_html=True)
